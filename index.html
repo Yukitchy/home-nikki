@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三行褒め日記</title>
+<meta name="description" content="今日の自分を三行だけ褒める。それだけの日記です。">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🌤</text></svg>">
+<style>
+:root{
+  --bg:#FFFCF6;
+  --card:#FFFFFF;
+  --ink:#2E2A24;
+  --ink-soft:#7A7269;
+  --ink-faint:#B3ABA1;
+  --accent:#E9B23C;
+  --accent-soft:#FDF3DD;
+  --line:#EDE6DA;
+  --radius:16px;
+  --round:"M PLUS Rounded 1c",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.8;
+  padding:0 20px 80px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:600px;margin:0 auto}
+
+/* ---- header ---- */
+header{padding:48px 0 28px}
+.eyebrow{
+  font-size:12px;letter-spacing:.12em;color:var(--ink-faint);
+  margin-bottom:6px;
+}
+h1{
+  font-family:var(--round);font-weight:800;font-size:34px;
+  letter-spacing:-.02em;line-height:1.25;
+}
+.lead{color:var(--ink-soft);font-size:15px;margin-top:10px}
+
+/* ---- today card ---- */
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 22px;
+}
+.today{
+  display:flex;align-items:baseline;gap:10px;
+  margin-bottom:18px;
+}
+.today .date{font-family:var(--round);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.today .dow{font-size:13px;color:var(--ink-faint)}
+
+.row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.num{
+  flex:none;width:24px;height:24px;margin-top:8px;
+  border-radius:50%;background:var(--accent-soft);color:#8A6512;
+  font-family:var(--round);font-weight:700;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+textarea{
+  flex:1;font:inherit;color:var(--ink);
+  background:#FCFAF6;border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;resize:none;overflow:hidden;min-height:42px;line-height:1.6;
+}
+textarea::placeholder{color:var(--ink-faint)}
+textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+
+.addline{
+  border:none;background:none;color:var(--ink-soft);font:inherit;font-size:14px;
+  cursor:pointer;padding:6px 0 0 34px;
+}
+.addline:hover{color:var(--ink)}
+.addline[hidden]{display:none}
+
+.actions{display:flex;align-items:center;gap:14px;margin-top:20px}
+.save{
+  font-family:var(--round);font-weight:700;font-size:15px;
+  background:var(--accent);color:#3A2B06;border:none;
+  border-radius:999px;padding:11px 26px;cursor:pointer;
+  letter-spacing:.01em;
+}
+.save:hover{filter:brightness(1.04)}
+.save:active{transform:scale(.98)}
+.saved{font-size:13px;color:var(--ink-soft);opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+
+/* ---- hint ---- */
+.hint{
+  margin-top:14px;font-size:13.5px;color:var(--ink-soft);
+  background:var(--accent-soft);border-radius:12px;padding:12px 14px;
+}
+.hint b{font-weight:600;color:#8A6512}
+
+/* ---- counts ---- */
+.counts{
+  display:flex;gap:28px;margin:34px 0 12px;padding:0 4px;
+}
+.counts div{display:flex;align-items:baseline;gap:7px}
+.counts .n{font-family:var(--round);font-weight:800;font-size:24px;letter-spacing:-.02em}
+.counts .l{font-size:13px;color:var(--ink-soft)}
+
+/* ---- past ---- */
+h2{
+  font-family:var(--round);font-weight:700;font-size:17px;
+  margin:34px 0 12px;padding:0 4px;letter-spacing:-.01em;
+}
+.entry{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px;margin-bottom:10px;
+}
+.entry .d{font-family:var(--round);font-weight:700;font-size:14px;color:var(--ink-soft);margin-bottom:7px}
+.entry ul{list-style:none}
+.entry li{
+  position:relative;padding-left:16px;font-size:14.5px;line-height:1.75;
+}
+.entry li::before{
+  content:"";position:absolute;left:2px;top:11px;
+  width:5px;height:5px;border-radius:50%;background:var(--accent);
+}
+.empty{color:var(--ink-faint);font-size:14px;padding:4px}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-faint);line-height:1.9;
+}
+footer button{
+  border:none;background:none;font:inherit;font-size:13px;
+  color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:0;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">HOME NIKKI</p>
+    <h1>三行褒め日記</h1>
+    <p class="lead">今日の自分を、三行だけ褒める。うまく書けなくていいし、続かなくてもいい。</p>
+  </header>
+
+  <main class="card">
+    <div class="today">
+      <span class="date" id="date"></span>
+      <span class="dow" id="dow"></span>
+    </div>
+
+    <div id="lines"></div>
+    <button class="addline" id="add" type="button">＋ もう一行ふやす</button>
+
+    <div class="actions">
+      <button class="save" id="save" type="button">保存する</button>
+      <span class="saved" id="saved">保存しました</span>
+    </div>
+
+    <p class="hint">
+      <b>思いつかない日は</b>「起きた」「歯をみがいた」「ごはんを食べた」でいい。
+      できたことを探すのが目的で、すごいことを書くのが目的ではありません。
+    </p>
+  </main>
+
+  <div class="counts">
+    <div><span class="n" id="total">0</span><span class="l">日ぶん</span></div>
+    <div><span class="n" id="month">0</span><span class="l">日（今月）</span></div>
+    <div><span class="n" id="lineCount">0</span><span class="l">行</span></div>
+  </div>
+
+  <h2>これまで</h2>
+  <div id="past"></div>
+
+  <footer>
+    書いたものはこの端末の中だけに保存されます。どこにも送られません。<br>
+    <button id="copy" type="button">ぜんぶコピーする</button>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'home-nikki-v1';
+  var MIN_LINES = 3;
+  var MAX_LINES = 10;
+  var PLACEHOLDERS = [
+    '例：ちゃんと起きられた',
+    '例：ごはんを食べた',
+    '例：人に「ありがとう」と言えた'
+  ];
+
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY));
+      return (d && typeof d === 'object') ? d : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function save(data) {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  // ローカル日付で YYYY-MM-DD。toISOString() はUTCになり日本だと日付が前日にずれる
+  function ymd(d) {
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+
+  function jpDate(key) {
+    var p = key.split('-');
+    return Number(p[1]) + '月' + Number(p[2]) + '日';
+  }
+
+  var DOW = ['日', '月', '火', '水', '木', '金', '土'];
+  var data = load();
+  var today = ymd(new Date());
+
+  var linesEl = document.getElementById('lines');
+  var addBtn = document.getElementById('add');
+
+  function autoGrow(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+
+  function addLine(value) {
+    var i = linesEl.children.length;
+    if (i >= MAX_LINES) return null;
+
+    var row = document.createElement('div');
+    row.className = 'row';
+
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1);
+
+    var ta = document.createElement('textarea');
+    ta.rows = 1;
+    ta.value = value || '';
+    ta.placeholder = PLACEHOLDERS[i] || '例：よく休んだ';
+    ta.addEventListener('input', function () { autoGrow(ta); });
+
+    row.appendChild(num);
+    row.appendChild(ta);
+    linesEl.appendChild(row);
+    autoGrow(ta);
+
+    addBtn.hidden = linesEl.children.length >= MAX_LINES;
+    return ta;
+  }
+
+  function currentLines() {
+    return Array.prototype.map.call(
+      linesEl.querySelectorAll('textarea'),
+      function (ta) { return ta.value.trim(); }
+    ).filter(function (v) { return v !== ''; });
+  }
+
+  function renderPast() {
+    var past = document.getElementById('past');
+    past.innerHTML = '';
+
+    var keys = Object.keys(data).filter(function (k) {
+      return k !== today && data[k] && data[k].length;
+    }).sort().reverse();
+
+    if (!keys.length) {
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'まだありません。今日がはじめの一日です。';
+      past.appendChild(p);
+      return;
+    }
+
+    keys.forEach(function (k) {
+      var box = document.createElement('div');
+      box.className = 'entry';
+
+      var d = document.createElement('div');
+      d.className = 'd';
+      d.textContent = jpDate(k);
+      box.appendChild(d);
+
+      var ul = document.createElement('ul');
+      data[k].forEach(function (line) {
+        var li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      past.appendChild(box);
+    });
+  }
+
+  function renderCounts() {
+    var keys = Object.keys(data).filter(function (k) { return data[k] && data[k].length; });
+    var thisMonth = today.slice(0, 7);
+    var lines = keys.reduce(function (n, k) { return n + data[k].length; }, 0);
+
+    document.getElementById('total').textContent = keys.length;
+    document.getElementById('month').textContent = keys.filter(function (k) {
+      return k.indexOf(thisMonth) === 0;
+    }).length;
+    document.getElementById('lineCount').textContent = lines;
+  }
+
+  // ---- 初期表示 ----
+  var now = new Date();
+  document.getElementById('date').textContent = jpDate(today);
+  document.getElementById('dow').textContent = DOW[now.getDay()] + '曜日';
+
+  var saved = data[today] || [];
+  var n = Math.max(MIN_LINES, saved.length);
+  for (var i = 0; i < n; i++) addLine(saved[i]);
+
+  addBtn.addEventListener('click', function () {
+    var ta = addLine('');
+    if (ta) ta.focus();
+  });
+
+  document.getElementById('save').addEventListener('click', function () {
+    var lines = currentLines();
+    if (!lines.length) {
+      delete data[today];
+    } else {
+      data[today] = lines;
+    }
+    save(data);
+    renderCounts();
+    renderPast();
+
+    var flag = document.getElementById('saved');
+    flag.classList.add('on');
+    setTimeout(function () { flag.classList.remove('on'); }, 1800);
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var keys = Object.keys(data).filter(function (k) { return data[k] && data[k].length; }).sort();
+    if (!keys.length) return;
+
+    var text = keys.map(function (k) {
+      return jpDate(k) + '\n' + data[k].map(function (l) { return '・' + l; }).join('\n');
+    }).join('\n\n');
+
+    var btn = this;
+    var done = function () {
+      btn.textContent = 'コピーしました';
+      setTimeout(function () { btn.textContent = 'ぜんぶコピーする'; }, 1800);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt('コピーしてください', text); });
+    } else {
+      window.prompt('コピーしてください', text);
+    }
+  });
+
+  renderCounts();
+  renderPast();
+})();
+</script>
+</body>
+</html>
